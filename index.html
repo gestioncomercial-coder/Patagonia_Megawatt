@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MegaWatt Patagonia × Xperts | Propuesta Calipso ERP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ===== PALETA — basada en la identidad de MegaWatt Patagonia ===== */
+  --verde:#16A34A;        /* verde principal (logo / títulos) */
+  --verde-vivo:#22C55E;   /* verde claro para hovers y detalles */
+  --verde-suave:#DCFCE7;  /* fondo de badges y chips */
+  --verde-oscuro:#14532D; /* verde profundo para fondos oscuros */
+  --tinta:#0F172A;        /* negro azulado del logo y titulares */
+  --gris:#475569;
+  --fondo:#F8FAFC;        /* gris muy claro de secciones */
+  --blanco:#FFFFFF;
+  --xperts:#2E9BD6;       /* celeste Xperts */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--tinta);background:var(--blanco);line-height:1.65;font-size:16px}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;line-height:1.2}
+img{max-width:100%}
+a{color:inherit}
+
+/* ===== NAV ===== */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid #E8EDF2;display:flex;align-items:center;justify-content:space-between;padding:12px 5%}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.2px}
+.brand .mw{color:var(--verde)}
+.brand .x{color:var(--verde);font-weight:800;margin:0 2px}
+.brand .xp{color:var(--xperts)}
+.logo-mark{width:30px;height:30px;flex:0 0 auto}
+nav ul{display:flex;gap:26px;list-style:none}
+nav ul a{text-decoration:none;font-size:.88rem;font-weight:500;color:var(--gris);transition:color .2s}
+nav ul a:hover,nav ul a:focus-visible{color:var(--verde)}
+@media(max-width:840px){nav ul{display:none}}
+
+/* ===== HERO ===== */
+.hero{position:relative;background:linear-gradient(180deg,var(--blanco) 0%,var(--fondo) 100%);padding:96px 5% 110px;text-align:center;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-180px;top:-180px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,var(--verde-suave) 0%,transparent 70%);z-index:0}
+.hero-inner{position:relative;max-width:860px;margin:0 auto;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--verde);background:var(--verde-suave);border-radius:999px;padding:8px 20px;margin-bottom:28px}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;margin-bottom:20px}
+.hero h1 span{color:var(--verde)}
+.hero p{font-size:1.1rem;color:var(--gris);max-width:640px;margin:0 auto 36px}
+.cta{display:inline-block;background:var(--verde);color:var(--blanco);font-family:'Sora',sans-serif;font-weight:700;text-decoration:none;padding:14px 32px;border-radius:10px;transition:transform .15s,background .15s,box-shadow .15s}
+.cta:hover,.cta:focus-visible{background:var(--verde-vivo);transform:translateY(-2px);box-shadow:0 8px 24px rgba(34,197,94,.3)}
+
+/* ===== SECCIONES ===== */
+section{padding:88px 5%}
+.wrap{max-width:1080px;margin:0 auto}
+.kicker{font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--verde);margin-bottom:10px}
+.section-title{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:700;margin-bottom:16px}
+.lead{color:var(--gris);max-width:720px;margin-bottom:48px}
+
+/* ===== ENTENDEMOS SU NEGOCIO ===== */
+#negocio{background:var(--blanco)}
+.dos-patas{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:760px){.dos-patas{grid-template-columns:1fr}}
+.pata{background:var(--fondo);border-radius:16px;padding:36px 32px;border-top:4px solid var(--verde)}
+.pata:last-child{border-top-color:var(--xperts)}
+.pata h3{font-size:1.2rem;margin-bottom:12px}
+.pata p{color:var(--gris);font-size:.96rem}
+.pata ul{margin-top:14px;list-style:none}
+.pata li{padding-left:24px;position:relative;margin-bottom:8px;font-size:.94rem}
+.pata li::before{content:"›";position:absolute;left:6px;color:var(--verde);font-weight:700}
+.pata:last-child li::before{color:var(--xperts)}
+
+/* ===== SOLUCIÓN / MÓDULOS ===== */
+.solucion{background:var(--tinta);color:var(--blanco)}
+.solucion .kicker{color:var(--verde-vivo)}
+.solucion .lead{color:#AAB7C7}
+.modulos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.modulo{background:#1A2638;border-radius:16px;padding:30px 26px;border:1px solid rgba(255,255,255,.07);transition:transform .2s,border-color .2s}
+.modulo:hover{transform:translateY(-4px);border-color:rgba(34,197,94,.55)}
+.modulo .ic{width:42px;height:42px;border-radius:10px;background:rgba(34,197,94,.16);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.modulo h3{font-size:1.05rem;margin-bottom:10px;color:var(--verde-vivo)}
+.modulo p{font-size:.92rem;color:#BECADA}
+
+/* ===== BENEFICIOS ===== */
+.beneficios{background:var(--blanco)}
+.beneficios .item{display:flex;gap:16px;margin-bottom:22px;align-items:flex-start}
+.check{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--verde-suave);display:flex;align-items:center;justify-content:center;color:var(--verde);font-weight:700;font-size:.85rem;margin-top:2px}
+.beneficios h3{font-size:1.02rem;margin-bottom:4px}
+.beneficios p{color:var(--gris);font-size:.94rem}
+.beneficios .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px 48px}
+@media(max-width:760px){.beneficios .grid2{grid-template-columns:1fr}}
+
+/* ===== METODOLOGÍA ===== */
+.metodo{background:var(--fondo)}
+.etapas{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:etapa}
+@media(max-width:900px){.etapas{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.etapas{grid-template-columns:1fr}}
+.etapa{background:var(--blanco);border-radius:16px;padding:28px 24px;position:relative;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+.etapa::before{counter-increment:etapa;content:counter(etapa,decimal-leading-zero);font-family:'Sora',sans-serif;font-weight:800;font-size:1.6rem;color:var(--verde);display:block;margin-bottom:10px}
+.etapa h3{font-size:1rem;margin-bottom:8px}
+.etapa p{font-size:.88rem;color:var(--gris)}
+
+/* ===== XPERTS ===== */
+.xperts-band{background:linear-gradient(135deg,var(--verde-oscuro),#0B3B20);color:var(--blanco)}
+.xperts-band .kicker{color:var(--verde-vivo)}
+.xperts-band p{color:#CBE8D5;max-width:760px}
+.xperts-band .puntos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:36px}
+.xperts-band .punto{border-left:3px solid var(--verde-vivo);padding:4px 0 4px 18px;font-size:.94rem}
+
+/* ===== CIERRE / CONTACTO ===== */
+.cierre{text-align:center;background:var(--blanco)}
+.cierre .cta{margin-top:10px}
+.contacto{margin-top:30px;color:var(--gris);font-size:.95rem}
+.contacto a{color:var(--verde);text-decoration:none;font-weight:600}
+
+/* ===== FOOTER / DISCLAIMER ===== */
+footer{background:var(--tinta);color:#8FA3B5;padding:42px 5%;font-size:.82rem;text-align:center}
+footer .disclaimer{max-width:820px;margin:0 auto 18px;line-height:1.7}
+footer .firma{color:#C9D6E2}
+footer .firma b{color:var(--blanco)}
+:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <!-- Isologo recreado: reemplazar por <img src="logo.png" alt="MegaWatt Patagonia" class="logo-mark"> si tenés el archivo original -->
+    <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <text x="2" y="18" font-family="Sora,sans-serif" font-weight="800" font-size="19" fill="#16A34A">M</text>
+      <text x="6" y="36" font-family="Sora,sans-serif" font-weight="800" font-size="19" fill="#0F172A">W</text>
+    </svg>
+    <span><span class="mw">MegaWatt</span> Patagonia <span class="x">×</span> <span class="xp">Xperts</span></span>
+  </div>
+  <ul>
+    <li><a href="#negocio">Su negocio</a></li>
+    <li><a href="#solucion">Solución</a></li>
+    <li><a href="#beneficios">Beneficios</a></li>
+    <li><a href="#metodologia">Metodología</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">⚡ Propuesta de solución de gestión</span>
+    <h1>Más que un sistema: <span>una gestión completa</span> para su empresa</h1>
+    <p>Una propuesta de Xperts Consulting para acompañar el crecimiento de MegaWatt Patagonia con Calipso ERP: una solución argentina de gestión integral, pensada para empresas que combinan venta de productos con proyectos llave en mano.</p>
+    <a class="cta" href="#solucion">Conocer la propuesta</a>
+  </div>
+</header>
+
+<section id="negocio">
+  <div class="wrap">
+    <p class="kicker">Entendemos su negocio</p>
+    <h2 class="section-title">Dos operaciones distintas, una sola gestión</h2>
+    <p class="lead">MegaWatt Patagonia no solo vende equipos de energía renovable: ofrece servicios profesionales completos de diseño, instalación y mantenimiento para proyectos residenciales, comerciales e industriales. Cada una de estas actividades tiene sus propios desafíos de gestión, y un ERP integral permite administrarlas de forma unificada.</p>
+    <div class="dos-patas">
+      <div class="pata">
+        <h3>☀️ Venta de equipamiento</h3>
+        <p>Paneles solares, baterías e inversores que requieren un control preciso de inventario y costos.</p>
+        <ul>
+          <li>Stock multi-depósito y reposición</li>
+          <li>Costeo real de productos importados</li>
+          <li>Trazabilidad por número de serie</li>
+          <li>Gestión de garantías por equipo</li>
+        </ul>
+      </div>
+      <div class="pata">
+        <h3>🔧 Servicios profesionales y proyectos</h3>
+        <p>Diseño, instalación y mantenimiento llave en mano que combinan materiales, mano de obra y seguimiento de obra.</p>
+        <ul>
+          <li>Presupuestos integrales por proyecto</li>
+          <li>Seguimiento de avance de cada instalación</li>
+          <li>Rentabilidad por proyecto</li>
+          <li>Mantenimiento y servicio postventa</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="solucion" id="solucion">
+  <div class="wrap">
+    <p class="kicker">Solución propuesta</p>
+    <h2 class="section-title">Calipso ERP</h2>
+    <p class="lead">Calipso es una solución de gestión empresarial de origen argentino, diseñada para responder a las exigencias fiscales y operativas locales. Proponemos una implementación modular, adaptada a la operación de MegaWatt Patagonia.</p>
+    <div class="modulos">
+      <div class="modulo">
+        <div class="ic">📦</div>
+        <h3>Stock e importaciones</h3>
+        <p>Control de inventario multi-depósito, costeo de importaciones (despachos, fletes e impuestos) y trazabilidad por número de serie de paneles, baterías e inversores.</p>
+      </div>
+      <div class="modulo">
+        <div class="ic">📐</div>
+        <h3>Presupuestos y proyectos</h3>
+        <p>Cotización de proyectos llave en mano integrando materiales y servicios, con seguimiento de cada instalación y análisis de rentabilidad por proyecto.</p>
+      </div>
+      <div class="modulo">
+        <div class="ic">🧾</div>
+        <h3>Ciclo comercial completo</h3>
+        <p>Ventas, facturación electrónica conforme a la normativa de ARCA, cuentas corrientes, cobranzas y gestión de percepciones e Ingresos Brutos por jurisdicción.</p>
+      </div>
+      <div class="modulo">
+        <div class="ic">💰</div>
+        <h3>Finanzas y administración</h3>
+        <p>Tesorería, bancos, compras y pagos a proveedores, con información contable y de gestión integrada en tiempo real para la toma de decisiones.</p>
+      </div>
+      <div class="modulo">
+        <div class="ic">🛠️</div>
+        <h3>Postventa y servicio técnico</h3>
+        <p>Sistema de tickets con trazabilidad de cada incidente y gestión de servicios por proyecto o recurrentes (abonos de mantenimiento), un diferencial clave para fidelizar clientes en el rubro fotovoltaico.</p>
+      </div>
+      <div class="modulo">
+        <div class="ic">🛒</div>
+        <h3>Integración con la tienda online</h3>
+        <p>Posibilidad de integrar el ERP con la tienda online para sincronizar stock y pedidos, cuyo alcance se definirá durante el relevamiento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="beneficios" id="beneficios">
+  <div class="wrap">
+    <p class="kicker">Beneficios</p>
+    <h2 class="section-title">Qué gana MegaWatt Patagonia</h2>
+    <p class="lead">Más que un sistema, una forma de ordenar y potenciar la operación diaria.</p>
+    <div class="grid2">
+      <div class="item">
+        <div class="check">✓</div>
+        <div>
+          <h3>Información unificada</h3>
+          <p>Stock, ventas, proyectos y finanzas en una sola plataforma, sin planillas paralelas ni datos duplicados.</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="check">✓</div>
+        <div>
+          <h3>Costos reales</h3>
+          <p>Conocer el costo verdadero de cada equipo importado y la rentabilidad de cada proyecto antes de cotizar.</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="check">✓</div>
+        <div>
+          <h3>Cumplimiento fiscal local</h3>
+          <p>Una solución argentina, actualizada frente a los cambios normativos de ARCA y los requerimientos provinciales.</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="check">✓</div>
+        <div>
+          <h3>Escalabilidad</h3>
+          <p>Una plataforma modular que acompaña el crecimiento del negocio, incorporando funcionalidades a medida que se necesitan.</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="check">✓</div>
+        <div>
+          <h3>Mejor servicio al cliente</h3>
+          <p>Historial completo de cada cliente: equipos vendidos, proyectos realizados y servicios prestados, con trazabilidad de cada incidente.</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="check">✓</div>
+        <div>
+          <h3>Acompañamiento cercano</h3>
+          <p>Un equipo de consultores que conoce la realidad de las PyMEs argentinas y acompaña todo el proceso.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="metodo" id="metodologia">
+  <div class="wrap">
+    <p class="kicker">Metodología</p>
+    <h2 class="section-title">Cómo trabajamos</h2>
+    <p class="lead">Una implementación ordenada, por etapas, que minimiza el impacto en la operación diaria.</p>
+    <div class="etapas">
+      <div class="etapa">
+        <h3>Relevamiento</h3>
+        <p>Conocemos en profundidad los procesos, circuitos y necesidades de MegaWatt Patagonia.</p>
+      </div>
+      <div class="etapa">
+        <h3>Diseño y parametrización</h3>
+        <p>Configuramos Calipso a medida de la operación: productos, circuitos comerciales, impuestos y reportes.</p>
+      </div>
+      <div class="etapa">
+        <h3>Capacitación y pruebas</h3>
+        <p>Entrenamos a los usuarios y validamos los circuitos con datos reales antes de la salida en vivo.</p>
+      </div>
+      <div class="etapa">
+        <h3>Puesta en marcha y soporte</h3>
+        <p>Acompañamos la salida en producción y brindamos soporte continuo posterior a la implementación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="xperts-band">
+  <div class="wrap">
+    <p class="kicker">Quiénes somos</p>
+    <h2 class="section-title">Xperts Consulting</h2>
+    <p>Somos una consultora especializada en la implementación de soluciones de gestión empresarial para empresas de Argentina y Latinoamérica. Acompañamos a nuestros clientes en todo el ciclo: desde el relevamiento inicial hasta el soporte posterior a la puesta en marcha.</p>
+    <div class="puntos">
+      <div class="punto">Equipo de consultores especializados en ERP</div>
+      <div class="punto">Experiencia en empresas comerciales y de servicios</div>
+      <div class="punto">Metodología de implementación por etapas</div>
+      <div class="punto">Soporte continuo postimplementación</div>
+    </div>
+  </div>
+</section>
+
+<section class="cierre" id="contacto">
+  <div class="wrap">
+    <p class="kicker">Próximos pasos</p>
+    <h2 class="section-title">Veamos Calipso en acción</h2>
+    <p class="lead" style="margin-left:auto;margin-right:auto">Los invitamos a coordinar una demo del producto, sin compromiso, para que el equipo de MegaWatt Patagonia pueda ver cómo Calipso resuelve sus circuitos de venta, proyectos y servicios con casos concretos.</p>
+    <a class="cta" href="mailto:gestion.comercial@xpertsconsulting.com?subject=Demo%20Calipso%20ERP%20-%20MegaWatt%20Patagonia">Coordinar demo</a>
+    <p class="contacto">
+      <b>Rocío Pardo</b> · COO &nbsp;&nbsp;|&nbsp;&nbsp; <b>Ana Gaude</b> · CEO<br>
+      📧 <a href="mailto:gestion.comercial@xpertsconsulting.com">gestion.comercial@xpertsconsulting.com</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p class="disclaimer">El contenido de esta presentación es de carácter orientativo. El alcance funcional definitivo, los módulos a implementar y las eventuales integraciones quedan sujetos al relevamiento de procesos y a su posterior validación entre las partes.</p>
+  <p class="firma"><b>Xperts Consulting</b> · Soluciones de gestión empresarial · 2026</p>
+</footer>
+
+</body>
+</html>
